@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pedidos - Restaurante</title>
+    <link rel="stylesheet" href="css/sytle.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login -->
+        <div id="loginView" class="login-container">
+            <h1>🍽️ Sistema de Pedidos</h1>
+            <div class="input-group">
+                <label>Usuario</label>
+                <input type="text" id="username" placeholder="Ingrese su usuario">
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" placeholder="Ingrese su contraseña">
+            </div>
+            <button class="btn" onclick="login()">Iniciar Sesión</button>
+            <p style="margin-top: 20px; text-align: center; color: #666; font-size: 14px;">
+                Mesero: mesero / 1234<br>
+                Admin: admin / admin
+            </p>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboardView" class="dashboard">
+            <div class="header">
+                <div class="user-info">
+                    <h2 id="welcomeText">Bienvenido</h2>
+                    <div class="stats">
+                        <span id="timeDisplay"></span> | 
+                        <span id="ordersCount">Pedidos hoy: 0</span>
+                    </div>
+                </div>
+                <div>
+                    <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+                    <div id="adminActions" class="admin-actions" style="display: none;">
+                        <button class="ticket-btn" onclick="showTicketPreview()">Ver Ticket de Ejemplo</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #333; margin-bottom: 15px;">Mesas del Restaurante</h3>
+            <div id="tablesGrid" class="tables-grid"></div>
+        </div>
+
+        <!-- Modal de Pedido -->
+        <div id="orderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Mesa #1</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+
+                <div id="menuContent"></div>
+
+                <div id="orderSummary" class="order-summary" style="display: none;">
+                    <h3>Resumen del Pedido</h3>
+                    <div id="orderItems"></div>
+                    <div class="order-total" id="orderTotal">Total: $0</div>
+                    <button class="confirm-btn" onclick="confirmOrder()">Confirmar Pedido</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Ticket -->
+        <div id="ticketModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Vista Previa del Ticket</h2>
+                    <button class="close-btn" onclick="closeTicketModal()">&times;</button>
+                </div>
+                <div id="ticketContent"></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/index.js"></script>
+</body>
+</html>
